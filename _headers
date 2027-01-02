@@ -1,0 +1,7 @@
+/audio/*
+  Access-Control-Allow-Origin: *
+
+/truth-*
+  Access-Control-Allow-Origin: *
+/s/*
+  Access-Control-Allow-Origin: *
