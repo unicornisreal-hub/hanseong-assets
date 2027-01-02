@@ -2948,7 +2948,7 @@ addEventListener('message',e=>{const m=e.data&&e.data.truthCine;if(!m||!box)retu
 window.truthCine=openCine;
 /* 잠금 해제 창(RESTRICTED RECORD)의 OPEN → 연출부터 */
 const _pop=window.pop;
-window.pop=function(t,b,ok,fn){if(t==='RESTRICTED RECORD'&&typeof fn==='function'){return _pop(t,b,ok,()=>openCine('site',m=>{unlockNow();if(m==='yes')show('truth')}))}return _pop.apply(this,arguments)};
+window.pop=function(t,b,ok,fn){if(t==='RESTRICTED RECORD'&&typeof b==='string'&&b.indexOf('세계의 비밀')>=0&&typeof fn==='function') /* 세상의 비밀 창만 — 인물 과거 기록 창은 그대로 */{return _pop(t,b,ok,()=>openCine('site',m=>{unlockNow();if(m==='yes')show('truth')}))}return _pop.apply(this,arguments)};
 /* 세상의 비밀 탭: 이야기 다시 보기 */
 function addReplay(){const q=document.querySelector('#p-truth .qb2');if(!q||document.querySelector('#cineRe'))return;
   const r=document.createElement('div');r.id='cineRe';r.innerHTML='<span>이야기 다시 보기<\/span><i>▶<\/i>';q.insertAdjacentElement('afterend',r);r.onclick=()=>openCine('replay')}
