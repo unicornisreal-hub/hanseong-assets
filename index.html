@@ -768,6 +768,9 @@ body.sub .sbar{display:block}
 .ch-back .ar{font-style:normal}
 
 .past.nop{cursor:default}
+
+/* 모바일 인포 글: 줄 간격 고정(11px×1.85), 짧으면 아래 빈칸 그대로 / 넘치면 칸 높이를 늘림 */
+@media (max-width:640px){.ch-basic .rcol .crop6 p{line-height:20.35px!important}.ch-basic .rcol .crop6.grow,.ch-basic .rcol .crop6.grow .in{height:auto!important}}
 /* ===== 테마곡 ===== */
 .sg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 22px;margin:24px 4vw 60px;position:relative;z-index:1}
 .sg-it{position:relative;cursor:pointer}
@@ -2222,8 +2225,9 @@ function chAlign(){const c=$('#p-char'),b=c.querySelector('.ch-basic');if(!b||!c
 /* 인물 설명 칸: 높이 고정, 글이 넘치면 오른쪽으로 폭을 늘림(최대 = 사진·정보 묶음 오른쪽 끝) */
 function infoFit(c){const b=c.querySelector('.ch-basic .rcol .crop6'),i=b&&b.querySelector('.in'),p=i&&i.querySelector('p');if(!p)return;
  const over=()=>p.getBoundingClientRect().bottom-(i.getBoundingClientRect().bottom-parseFloat(getComputedStyle(i).paddingBottom))>1;
- b.style.width='';const p0=p;p0.style.fontSize='';p0.style.lineHeight='';if(!over())return;const L=b.getBoundingClientRect().left,w=b.getBoundingClientRect().width,mx=(innerWidth<=640?innerWidth-12.6:innerWidth*.96)-L; /* 최대 = 페이지 오른쪽 여백(4vw) 선 | 모바일은 꺾쇠 5px+두께 4+간격 3.6 → 오른쪽 12.6px */
+ b.style.width='';b.classList.remove('grow');const p0=p;p0.style.fontSize='';p0.style.lineHeight='';if(!over())return;const L=b.getBoundingClientRect().left,w=b.getBoundingClientRect().width,mx=(innerWidth<=640?innerWidth-12.6:innerWidth*.96)-L; /* 최대 = 페이지 오른쪽 여백(4vw) 선 | 모바일은 꺾쇠 5px+두께 4+간격 3.6 → 오른쪽 12.6px */
  let lo=w,hi=mx;b.style.width=hi+'px';p.style.fontSize='';p.style.lineHeight='';
+ if(over()&&innerWidth<=640){b.classList.add('grow');return} /* 모바일: 줄 간격·글자 고정, 넘치면 칸 높이만 늘림 */
  if(over()){const f=parseFloat(getComputedStyle(p).fontSize),r=parseFloat(getComputedStyle(p).lineHeight)/f;let a=.6,z=1; /* 최대 폭에서도 넘치면(작은 화면) 글씨만 줄임 */
   for(let n=0;n<10;n++){const m=(a+z)/2;p.style.fontSize=f*m+'px';p.style.lineHeight=f*m*r+'px';if(over())z=m;else a=m}p.style.fontSize=f*a+'px';p.style.lineHeight=f*a*r+'px';return}
  for(let n=0;n<12;n++){const m=(lo+hi)/2;b.style.width=m+'px';if(over())lo=m;else hi=m}b.style.width=Math.ceil(hi)+'px'}
